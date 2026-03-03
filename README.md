@@ -1,16 +1,8 @@
 # gh-pretty
 
-Render text on your GitHub contribution graph using strategically backdated empty commits.
+Render text on your GitHub contribution graph using backdated empty commits.
 
-```
-X X .  . X X X X  X . . .  X . . .  . X X .
-X X .  . X . . .  X . . .  X . . .  X X . X X
-X X .  . X . . .  X . . .  X . . .  X . . . X
-X X X X  X X X X  X . . .  X . . .  X . . . X
-X X .  . X . . .  X . . .  X . . .  X . . . X
-X X .  . X . . .  X . . .  X . . .  X X . X X
-X X .  . X X X X  X X X X  X X X X  . X X .
-```
+![Contribution graph showing rendered text](preview.png)
 
 Text is right-aligned so it stays visible as long as possible before scrolling off the graph. Uses a dedicated throwaway repo so your real commit history is untouched.
 
