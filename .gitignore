@@ -1,0 +1,6 @@
+outputs/
+.venv/
+__pycache__/
+
+# Backup refs created by generate_commits.py
+.git/refs/backup/

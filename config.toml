@@ -1,0 +1,17 @@
+target_text = "HELLO"
+
+# The repo this script is allowed to run in. Must match the remote URL.
+# e.g. for git@github.com:alice/gh-pretty.git, use "gh-pretty"
+repo_name = "gh-pretty"
+
+# Gap between characters: "dynamic" inserts a gap only when edges would bleed together.
+# "fixed" always inserts gap_width blank columns between characters.
+gap_type = "dynamic"
+gap_width = 0
+
+# Width of a space character in columns
+space_width = 3
+
+# Number of columns to leave untouched on the right side of the graph.
+# Increase this if you have recent commits you don't want overwritten.
+right_margin = 4
