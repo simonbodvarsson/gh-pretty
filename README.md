@@ -4,7 +4,9 @@ Render text on your GitHub contribution graph using backdated empty commits.
 
 ![Contribution graph showing rendered text](preview.png)
 
-Text is right-aligned so it stays visible as long as possible before scrolling off the graph. Uses a dedicated throwaway repo so your real commit history is untouched.
+Uses a dedicated throwaway repo so your real commit history is untouched.
+
+Note: does not take into account other commits you may have in your contribution graph.
 
 ---
 
@@ -50,9 +52,9 @@ git push -u origin main
 Edit `config.toml` to control the output:
 
 ```toml
-target_text = "HELLO"
+target_text = "HELLO <3"
 
-# Must match your repo name -- prevents accidentally running in the wrong directory
+# Must match your repo name. Prevents accidentally running in the wrong directory
 repo_name = "gh-pretty"
 
 # Gap between characters: "dynamic" (default) or "fixed"
@@ -63,13 +65,11 @@ gap_width = 0
 space_width = 3
 
 # Columns to leave untouched on the right side of the graph.
-# Increase this if you have recent commits you don't want overwritten.
+# Increase this if you have recent commits you don't want interacting with your target text.
 right_margin = 0
 ```
 
 `gap_type = "dynamic"` inserts a gap between characters only when their edges would bleed together visually. `gap_type = "fixed"` always inserts exactly `gap_width` blank columns between characters.
-
-`right_margin` is useful if you have real commits in recent weeks you want to preserve the appearance of. Set it to the number of weeks from the right edge you want to leave alone.
 
 ---
 
@@ -81,7 +81,7 @@ right_margin = 0
 python preview.py
 ```
 
-Generates `outputs/preview.html` -- a faithful mockup of what your contribution graph will look like. Tweak `config.toml` and re-run until happy.
+Generates `outputs/preview.html` - a mockup of what your contribution graph will look like.
 
 **Dry run** (no git changes):
 
@@ -89,7 +89,7 @@ Generates `outputs/preview.html` -- a faithful mockup of what your contribution 
 python generate_commits.py
 ```
 
-Prints the commit schedule -- date range, number of days, total commits -- without touching the repo.
+Prints the commit schedule (date range, number of days, total commits) without touching the repo.
 
 **Generate** (rewrites history and force-pushes):
 

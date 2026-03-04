@@ -3,9 +3,9 @@ Rewrites the entire git history of the current repo to render target text
 on the GitHub contribution graph.
 
 - Must be run from inside the target repo directory.
-- Defaults to dry run -- pass --commit to actually rewrite history and push.
+- Defaults to dry run. Use --commit to actually rewrite history and push.
 - Verifies the git remote matches repo_name in config.toml before doing anything.
-- Saves a backup ref before wiping history (excluded from git via .gitignore).
+- Saves a backup ref before wiping history.
 
 Usage:
     cd /path/to/your-repo
